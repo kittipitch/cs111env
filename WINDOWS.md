@@ -808,6 +808,20 @@ source ~/.bashrc
 bun --version  # Should show 1.3.14
 ```
 
+### 27.1 ghcitty — a nicer GHCi (Optional)
+
+Inside WSL. [ghcitty](https://github.com/mattlianje/ghcitty) wraps GHCi
+with tab completion, inline type hints and auto-saved sessions.
+Comfort upgrade only — plain `ghci` (Step 19) covers the coursework.
+Compiles from source, so Rust first (~2.5 GB, user-local, no sudo):
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+source "$HOME/.cargo/env"
+cargo install ghcitty        # pin: cargo install ghcitty --version 0.6.0
+ghcitty eval "map (+1) [1,2,3]"   # quick check
+```
+
 ---
 
 ## Appendices

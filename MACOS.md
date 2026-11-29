@@ -765,6 +765,26 @@ $(brew --prefix)/opt/fzf/install
 brew install gh
 ```
 
+### 28.1 ghcitty — a nicer GHCi (Optional)
+
+[ghcitty](https://github.com/mattlianje/ghcitty) wraps GHCi with tab
+completion, inline type hints and auto-saved sessions. Comfort upgrade
+only — plain `ghci` covers the coursework. It compiles from source, so
+it needs Rust (~2.5 GB, user-local, no sudo):
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+source "$HOME/.cargo/env"
+cargo install ghcitty        # pin: cargo install ghcitty --version 0.6.0
+```
+
+Use it wherever you would type `ghci`:
+
+```bash
+ghcitty                          # interactive REPL
+ghcitty eval "map (+1) [1,2,3]"  # one-shot
+```
+
 ---
 
 ## Useful Tips

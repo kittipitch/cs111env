@@ -936,6 +936,36 @@ racket --version
 
 ---
 
+### Appendix B: ghcitty — a nicer GHCi (Optional)
+
+[ghcitty](https://github.com/mattlianje/ghcitty) is a small Rust program
+that wraps GHCi with tab completion, inline type hints, syntax
+highlighting and auto-saved sessions. Purely a comfort upgrade — plain
+`ghci` (Step 15) is all the coursework needs.
+
+It compiles from source, so it needs **Rust** first (user-local, no
+sudo, but ~2.5 GB of disk for the Rust toolchain):
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+source "$HOME/.cargo/env"
+cargo install ghcitty        # pin: cargo install ghcitty --version 0.6.0
+```
+
+Use it wherever you would type `ghci`:
+
+```bash
+ghcitty                          # interactive REPL (auto-detects stack/cabal projects)
+ghcitty eval "map (+1) [1,2,3]"  # one-shot, prints value + type
+ghcitty --continue               # restore the last session
+```
+
+`ghcitty` lives in `~/.cargo/bin`; the `source` line above puts it on your
+PATH for new terminals. Uninstall: `cargo uninstall ghcitty` and
+`rustup self uninstall`.
+
+---
+
 ## Useful Tips
 
 ### Opening Terminal at current directory
