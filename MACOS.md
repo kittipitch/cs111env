@@ -599,6 +599,31 @@ This checks formatting and error messages inside Sublime Text.
    runghc TestSetup.hs
    ```
 
+### 18.1 Install ghcitty (required for 204115)
+
+[ghcitty](https://github.com/mattlianje/ghcitty) is a friendlier `ghci`: tab
+completion with types, syntax highlighting, hints as you type and
+auto-saved sessions. **CS115 uses it in class, so every CS115 student needs
+it.** It needs GHC from Step 15 and Homebrew. If you ran
+`macos_user_install.sh`, it is already installed: just run the check below.
+
+```bash
+brew install ghcitty
+ghcitty --version                    # ghcitty 0.6.0 (or newer)
+ghcitty eval "map (+1) [1,2,3]"      # must print [2, 3, 4] and its type
+```
+
+Homebrew has a ready-made copy for the newest macOS. On older macOS it builds
+ghcitty itself, which installs Rust as a build tool (a few minutes and about
+1 GB of disk); that is normal. Use it wherever you would type `ghci`:
+
+```bash
+ghcitty                          # interactive REPL (auto-detects stack/cabal projects)
+ghcitty --continue               # restore the last session
+```
+
+To remove it: `brew uninstall ghcitty`.
+
 ---
 
 ## Other Languages
@@ -763,26 +788,6 @@ $(brew --prefix)/opt/fzf/install
 
 ```bash
 brew install gh
-```
-
-### 28.1 ghcitty — a nicer GHCi (Optional)
-
-[ghcitty](https://github.com/mattlianje/ghcitty) wraps GHCi with tab
-completion, inline type hints and auto-saved sessions. Comfort upgrade
-only — plain `ghci` covers the coursework. It compiles from source, so
-it needs Rust (~2.5 GB, user-local, no sudo):
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
-source "$HOME/.cargo/env"
-cargo install ghcitty        # pin: cargo install ghcitty --version 0.6.0
-```
-
-Use it wherever you would type `ghci`:
-
-```bash
-ghcitty                          # interactive REPL
-ghcitty eval "map (+1) [1,2,3]"  # one-shot
 ```
 
 ---

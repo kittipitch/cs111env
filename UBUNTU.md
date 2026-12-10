@@ -556,6 +556,44 @@ This checks formatting and error messages inside Sublime Text.
    runghc TestSetup.hs
    ```
 
+### 18.1 Install ghcitty (required for 204115)
+
+[ghcitty](https://github.com/mattlianje/ghcitty) is a friendlier `ghci`: tab
+completion with types, syntax highlighting, hints as you type and
+auto-saved sessions. **CS115 uses it in class, so every CS115 student needs
+it.** It is a small Rust program, so there is no `cabal` or `stack` way to
+install it. Run the block below once. It borrows a temporary Rust toolchain
+(about 700 MB of disk and 1-2 minutes while it builds), keeps only the 3 MB
+`ghcitty` program in `~/.local/bin` and deletes Rust again. No `sudo`.
+It needs GHC from Step 15. If you ran `ubuntu_user_install.sh`, ghcitty is
+already installed: just check it with the last line of the block.
+
+```bash
+(
+  set -e
+  export RUSTUP_HOME="$(mktemp -d)" CARGO_HOME="$(mktemp -d)"
+  trap 'rm -rf "$RUSTUP_HOME" "$CARGO_HOME"' EXIT
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path
+  . "$CARGO_HOME/env"
+  cargo install ghcitty --version 0.6.0 --locked
+  mkdir -p "$HOME/.local/bin"
+  cp "$CARGO_HOME/bin/ghcitty" "$HOME/.local/bin/ghcitty"
+)
+~/.local/bin/ghcitty --version
+```
+
+It must print `ghcitty 0.6.0`. Then use it wherever you would type `ghci`:
+
+```bash
+ghcitty                          # interactive REPL (auto-detects stack/cabal projects)
+ghcitty eval "map (+1) [1,2,3]"  # one-shot, prints value + type
+ghcitty --continue               # restore the last session
+```
+
+If a new terminal says `ghcitty: command not found`, `~/.local/bin` is not on
+your `PATH` yet: log out and back in, or run `export PATH="$HOME/.local/bin:$PATH"`.
+To remove it: `rm ~/.local/bin/ghcitty`.
+
 ---
 
 ## Java
@@ -933,36 +971,6 @@ racket --version
        }
    }
    ```
-
----
-
-### Appendix B: ghcitty — a nicer GHCi (Optional)
-
-[ghcitty](https://github.com/mattlianje/ghcitty) is a small Rust program
-that wraps GHCi with tab completion, inline type hints, syntax
-highlighting and auto-saved sessions. Purely a comfort upgrade — plain
-`ghci` (Step 15) is all the coursework needs.
-
-It compiles from source, so it needs **Rust** first (user-local, no
-sudo, but ~2.5 GB of disk for the Rust toolchain):
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
-source "$HOME/.cargo/env"
-cargo install ghcitty        # pin: cargo install ghcitty --version 0.6.0
-```
-
-Use it wherever you would type `ghci`:
-
-```bash
-ghcitty                          # interactive REPL (auto-detects stack/cabal projects)
-ghcitty eval "map (+1) [1,2,3]"  # one-shot, prints value + type
-ghcitty --continue               # restore the last session
-```
-
-`ghcitty` lives in `~/.cargo/bin`; the `source` line above puts it on your
-PATH for new terminals. Uninstall: `cargo uninstall ghcitty` and
-`rustup self uninstall`.
 
 ---
 

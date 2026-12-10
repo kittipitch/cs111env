@@ -756,6 +756,14 @@ This setup is **mandatory** for CS115. It gives Sublime Text Haskell formatting 
 > WSL + Sublime Text on Windows. Everything in that step (Ormolu auto-format,
 > the red error underline, the hover type check) behaves the same here.
 
+### 22.1 Install ghcitty (required for 204115)
+
+> **Same as [UBUNTU.md Step 18.1](UBUNTU.md#181-install-ghcitty-required-for-204115)** —
+> run that block inside WSL. It installs the `ghcitty` program (a friendlier
+> `ghci` that CS115 uses in class) into `~/.local/bin`. If you ran
+> `ubuntu_user_install.sh`, it is already installed: check it with
+> `~/.local/bin/ghcitty --version`.
+
 ---
 
 ## Additional Tools
@@ -806,20 +814,6 @@ npx -v
 curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.14"
 source ~/.bashrc
 bun --version  # Should show 1.3.14
-```
-
-### 27.1 ghcitty — a nicer GHCi (Optional)
-
-Inside WSL. [ghcitty](https://github.com/mattlianje/ghcitty) wraps GHCi
-with tab completion, inline type hints and auto-saved sessions.
-Comfort upgrade only — plain `ghci` (Step 19) covers the coursework.
-Compiles from source, so Rust first (~2.5 GB, user-local, no sudo):
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
-source "$HOME/.cargo/env"
-cargo install ghcitty        # pin: cargo install ghcitty --version 0.6.0
-ghcitty eval "map (+1) [1,2,3]"   # quick check
 ```
 
 ---

@@ -38,7 +38,7 @@ fi
 # No terminal and no INSTALL: the defaults below, without asking.
 LANGS=(haskell java go ruby racket prolog)
 declare -A LANG_LABEL=(
-  [haskell]="Haskell (GHC 9.6.7, cabal, stack, HLS, ormolu, HUnit, QuickCheck)"
+  [haskell]="Haskell (GHC 9.6.7, cabal, stack, HLS, ormolu, HUnit, QuickCheck, ghcitty)"
   [java]="Java (OpenJDK 21)"
   [go]="Go 1.19.13"
   [ruby]="Ruby"
@@ -620,6 +620,29 @@ fi
 runghc "$HS_T/T.hs" 2>/dev/null && echo "    OK HUnit + QuickCheck import" \
   || echo "WARNING: HUnit/QuickCheck not importable (re-run the script)"
 rm -rf "$HS_T"
+
+# ghcitty is required for 204115 (UBUNTU.md Step 18.1). It is a Rust program, so it is
+# built with a throw-away Rust toolchain that is deleted again: only the ~3 MB binary stays.
+# ghcitty-begin
+GHCITTY_VER="0.6.0"
+echo "==> Installing ghcitty ${GHCITTY_VER} (required for 204115)..."
+if "$HOME/.local/bin/ghcitty" --version 2>/dev/null | grep -qF "$GHCITTY_VER"; then
+  echo "    ghcitty ${GHCITTY_VER} already installed."
+else
+  (
+    set -e
+    export RUSTUP_HOME="$(mktemp -d)" CARGO_HOME="$(mktemp -d)"
+    trap 'rm -rf "$RUSTUP_HOME" "$CARGO_HOME"' EXIT
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path
+    . "$CARGO_HOME/env"
+    cargo install ghcitty --version "$GHCITTY_VER" --locked
+    mkdir -p "$HOME/.local/bin"
+    cp "$CARGO_HOME/bin/ghcitty" "$HOME/.local/bin/ghcitty"
+  ) || echo "WARNING: ghcitty install failed (re-run the script, or follow UBUNTU.md Step 18.1)"
+fi
+"$HOME/.local/bin/ghcitty" --version 2>/dev/null | grep -qF "$GHCITTY_VER" \
+  && echo "    OK ghcitty ${GHCITTY_VER}" || echo "WARNING: ghcitty ${GHCITTY_VER} missing (UBUNTU.md Step 18.1)"
+# ghcitty-end
 fi  # want haskell
 
 # ============================================================

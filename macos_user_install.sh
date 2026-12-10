@@ -303,6 +303,8 @@ verify_install() {
   vver  "stack"    "$STACK_VER"        'stack --version'
   vver  "HLS"      "$HLS_VER"          'haskell-language-server-wrapper --version'
   vver  "ormolu"   "$ORMOLU_VER"       'ormolu --version'
+  vcrit "ghcitty"             'ghcitty --version'
+  vver  "ghcitty runs GHC" "[2, 3, 4]" "ghcitty eval 'map (+1) [1,2,3]'"
   vcrit "HUnit importable"     'ghc -e "import Test.HUnit"'
   vcrit "QuickCheck importable" 'ghc -e "import Test.QuickCheck"'
   # A real compile and link: this is what fails when a GNU gcc shadows Apple's clang.
@@ -381,6 +383,7 @@ step "Sublime Text"      cask sublime-text "Sublime Text.app"
 step "Haskell (GHC ${GHC_VER}, cabal, stack, HLS ${HLS_VER}, HUnit)" do_haskell
 step "Ormolu"            do_ormolu
 step "GHC gcc shadow fix" do_gcc_fix
+step "ghcitty (204115)"   formula ghcitty
 step "Bun ${BUN_VER}"    do_bun
 step "VS Code"           cask visual-studio-code "Visual Studio Code.app"
 step "OrbStack (Docker)" do_orbstack

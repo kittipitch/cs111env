@@ -95,6 +95,7 @@ SPLITMIX_VER="0.1.3.2"
 RANDOM_VER="1.2.1.3"
 CALLSTACK_VER="0.4.0"
 ORMOLU_VER="0.7.2.0"
+GHCITTY_VER="0.6.0"   # 204115 REPL (Rust; built once with a throw-away toolchain)
 BUN_VER="1.3.14"
 SWIPL_VER="10.0.2"   # = lab boxes + CMS graders; debs in the cs111env GitHub release
 SWIPL_DEB="10.0.2-1-gb8d8f931a-nobleppa2"
@@ -1342,6 +1343,23 @@ do_hls() {
   done
 }
 
+do_ghcitty() {
+  # Required for 204115. Rust is only needed to BUILD it: use a throw-away toolchain in a temp
+  # dir and install just the ~3 MB binary, so no 700 MB Rust stays on the lab box.
+  ghcitty --version 2>/dev/null | grep -qF "$GHCITTY_VER" && { echo "    ghcitty ${GHCITTY_VER} present."; return 0; }
+  local t rc; t="$(mktemp -d)" || return 1
+  (
+    set -e
+    export RUSTUP_HOME="$t/rustup" CARGO_HOME="$t/cargo"
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path
+    . "$CARGO_HOME/env"
+    cargo install ghcitty --version "$GHCITTY_VER" --locked
+    sudo install -m 755 "$CARGO_HOME/bin/ghcitty" /usr/local/bin/ghcitty
+  ); rc=$?
+  rm -rf "$t"
+  return $rc
+}
+
 # ============================================================
 # Other languages / tools
 # ============================================================
@@ -1594,6 +1612,7 @@ verify_install() {
   vver  "stack"    "$STACK_VER"        stack --version
   vver  "ormolu"   "$ORMOLU_VER"       ormolu --version
   vver  "HLS"      "$HLS_VER"          haskell-language-server-wrapper --version
+  vver  "ghcitty"  "$GHCITTY_VER"      ghcitty --version
   vver  "HUnit"    "HUnit-$HUNIT_VER"  sudo ghc-pkg --package-db="$CABAL_PKGDB" list HUnit
   vcrit "HLS typecheck a .hs file"    verify_hls_typecheck
   vcrit "HUnit importable"            sudo ghc -package-db="$GHC_PKGDB" -package-env="$GHC_ENV" -e "import Test.HUnit"
@@ -1717,6 +1736,7 @@ step "Stack ${STACK_VER}"         do_stack
 step "HUnit+QuickCheck (global)" do_hunit
 step "Ormolu"                     do_ormolu
 step "Haskell Language Server"    do_hls
+step "ghcitty ${GHCITTY_VER} (204115)" do_ghcitty
 step "Java (OpenJDK 21)"          do_java
 step "NodeJS 24"                  do_node
 step "Bun ${BUN_VER}"              do_bun
