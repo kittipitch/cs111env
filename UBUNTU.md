@@ -562,11 +562,39 @@ This checks formatting and error messages inside Sublime Text.
 completion with types, syntax highlighting, hints as you type and
 auto-saved sessions. **CS115 uses it in class, so every CS115 student needs
 it.** It is a small Rust program, so there is no `cabal` or `stack` way to
-install it. Run the block below once. It borrows a temporary Rust toolchain
-(about 700 MB of disk and 1-2 minutes while it builds), keeps only the 3 MB
-`ghcitty` program in `~/.local/bin` and deletes Rust again. No `sudo`.
+install it. Run **one** of the two methods below, once. Both borrow a temporary
+Rust toolchain (about 700 MB of disk and 1-2 minutes while it builds), keep only
+the 3 MB `ghcitty` program and delete Rust again.
+
+**Method 1: without `sudo` (recommended; it also works on a computer where you
+have no admin rights).** Installs for your own account in `~/.local/bin`.
+**Want to keep Rust** (for example to learn Rust or build other Rust programs)?
+Run `export KEEP_RUST=1` first: the block then installs Rust normally into
+`~/.cargo` and `~/.rustup` (about 600 MB) and leaves it there.
 It needs GHC from Step 15. If you ran `ubuntu_user_install.sh`, ghcitty is
 already installed: just check it with the last line of the block.
+
+```bash
+(
+  set -e
+  if [ "${KEEP_RUST:-0}" = 1 ]; then      # keep Rust: normal install in ~/.cargo and ~/.rustup
+    export RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo"; PATHFLAG=""
+  else                                     # default: temporary Rust, deleted at the end
+    export RUSTUP_HOME="$(mktemp -d)" CARGO_HOME="$(mktemp -d)"; PATHFLAG="--no-modify-path"
+    trap 'rm -rf "$RUSTUP_HOME" "$CARGO_HOME"' EXIT
+  fi
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal $PATHFLAG
+  . "$CARGO_HOME/env"
+  cargo install ghcitty --version 0.6.0 --locked
+  mkdir -p "$HOME/.local/bin"
+  cp "$CARGO_HOME/bin/ghcitty" "$HOME/.local/bin/ghcitty"
+)
+~/.local/bin/ghcitty --version
+```
+
+**Method 2: with `sudo`, for every account on this computer** (for example a
+shared lab machine, so each user does not build their own). Installs into
+`/usr/local/bin`. Rust is always deleted again here.
 
 ```bash
 (
@@ -576,13 +604,12 @@ already installed: just check it with the last line of the block.
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path
   . "$CARGO_HOME/env"
   cargo install ghcitty --version 0.6.0 --locked
-  mkdir -p "$HOME/.local/bin"
-  cp "$CARGO_HOME/bin/ghcitty" "$HOME/.local/bin/ghcitty"
+  sudo install -m 755 "$CARGO_HOME/bin/ghcitty" /usr/local/bin/ghcitty
 )
-~/.local/bin/ghcitty --version
+/usr/local/bin/ghcitty --version
 ```
 
-It must print `ghcitty 0.6.0`. Then use it wherever you would type `ghci`:
+Either way it must print `ghcitty 0.6.0`. Then use it wherever you would type `ghci`:
 
 ```bash
 ghcitty                          # interactive REPL (auto-detects stack/cabal projects)
@@ -592,7 +619,7 @@ ghcitty --continue               # restore the last session
 
 If a new terminal says `ghcitty: command not found`, `~/.local/bin` is not on
 your `PATH` yet: log out and back in, or run `export PATH="$HOME/.local/bin:$PATH"`.
-To remove it: `rm ~/.local/bin/ghcitty`.
+To remove it: `rm ~/.local/bin/ghcitty` (Method 1) or `sudo rm /usr/local/bin/ghcitty` (Method 2).
 
 ---
 

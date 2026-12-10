@@ -623,6 +623,7 @@ rm -rf "$HS_T"
 
 # ghcitty is required for 204115 (UBUNTU.md Step 18.1). It is a Rust program, so it is
 # built with a throw-away Rust toolchain that is deleted again: only the ~3 MB binary stays.
+# KEEP_RUST=1 keeps a normal Rust install in ~/.cargo and ~/.rustup instead.
 # ghcitty-begin
 GHCITTY_VER="0.6.0"
 echo "==> Installing ghcitty ${GHCITTY_VER} (required for 204115)..."
@@ -631,9 +632,13 @@ if "$HOME/.local/bin/ghcitty" --version 2>/dev/null | grep -qF "$GHCITTY_VER"; t
 else
   (
     set -e
-    export RUSTUP_HOME="$(mktemp -d)" CARGO_HOME="$(mktemp -d)"
-    trap 'rm -rf "$RUSTUP_HOME" "$CARGO_HOME"' EXIT
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path
+    if [ "${KEEP_RUST:-0}" = 1 ]; then   # KEEP_RUST=1 bash ubuntu_user_install.sh keeps Rust in ~/.cargo
+      export RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo"; PATHFLAG=""
+    else
+      export RUSTUP_HOME="$(mktemp -d)" CARGO_HOME="$(mktemp -d)"; PATHFLAG="--no-modify-path"
+      trap 'rm -rf "$RUSTUP_HOME" "$CARGO_HOME"' EXIT
+    fi
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal $PATHFLAG
     . "$CARGO_HOME/env"
     cargo install ghcitty --version "$GHCITTY_VER" --locked
     mkdir -p "$HOME/.local/bin"
