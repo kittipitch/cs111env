@@ -621,6 +621,13 @@ If a new terminal says `ghcitty: command not found`, `~/.local/bin` is not on
 your `PATH` yet: log out and back in, or run `export PATH="$HOME/.local/bin:$PATH"`.
 To remove it: `rm ~/.local/bin/ghcitty` (Method 1) or `sudo rm /usr/local/bin/ghcitty` (Method 2).
 
+**Typing an expression over several lines.** In `ghcitty`, press **Alt+Enter** to
+start a new line without running what you typed; plain Enter runs it. This works in
+GNOME Terminal, with or without byobu. **Shift+Enter does not work in GNOME Terminal**:
+the terminal sends the same key code for Enter and Shift+Enter, so `ghcitty` cannot
+tell them apart (a parse error appears because the half-typed line was run). Terminals
+that can tell them apart (WezTerm, Ghostty, kitty) accept Shift+Enter too.
+
 ---
 
 ## Java

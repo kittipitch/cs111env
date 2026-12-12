@@ -624,6 +624,16 @@ ghcitty --continue               # restore the last session
 
 To remove it: `brew uninstall ghcitty`.
 
+**Typing an expression over several lines.** In `ghcitty`, **Option+Enter** (Alt+Enter)
+starts a new line without running what you typed; plain Enter runs it. Option must act
+as the Meta/Esc key first:
+
+- Terminal.app: Settings > Profiles > Keyboard > tick **Use Option as Meta key**.
+- iTerm2: Settings > Profiles > Keys > General > **Left Option key** = `Esc+`.
+
+Shift+Enter also works in terminals that support the kitty keyboard protocol (WezTerm
+with `config.enable_kitty_keyboard = true`, Ghostty, kitty).
+
 ---
 
 ## Other Languages
