@@ -624,8 +624,9 @@ ghcitty --continue               # restore the last session
 
 To remove it: `brew uninstall ghcitty`.
 
-**Typing an expression over several lines.** `ghcitty` does this by itself, with plain
-Enter, in any terminal:
+**Typing an expression over several lines.** `ghcitty` continues most unfinished input by
+itself with plain Enter, in any terminal. It does **not** do this for guards or for several
+equations (see the third bullet):
 
 - A line that ends with `=`, `do`, `where` or `of`, or that has an unclosed `(`, `[` or `{`,
   continues on the next line. Press Enter on an **empty line** to run it.
@@ -647,14 +648,15 @@ Enter, in any terminal:
 ```
 
 To force a new line where `ghcitty` thinks the line is already complete (for example after
-a trailing `+`), press **Alt+Enter (Option+Enter on a Mac)**.
-Option must act as the Meta/Esc key first:
+a trailing `+`), press **Option+Enter**. Option must act as the Meta/Esc key first, otherwise
+Option+Enter just runs the line:
 
-- Terminal.app: Settings > Profiles > Keyboard > tick **Use Option as Meta key**.
-- iTerm2: Settings > Profiles > Keys > General > **Left Option key** = `Esc+`.
+- Terminal.app: Settings > Profiles > Keyboard > tick **Use Option as Meta key**, then open a
+  new tab. Side effect: Option no longer types special characters in that profile.
+- iTerm2: Settings > Profiles > Keys > General > **Left Option key** = `Esc+` (set **Right Option
+  key** too if you press Option with your right hand).
 
-Shift+Enter also works in terminals that support the kitty keyboard protocol (WezTerm
-with `config.enable_kitty_keyboard = true`, Ghostty, kitty).
+Do not rely on Shift+Enter on a Mac: Terminal.app cannot tell it from Enter.
 
 ---
 

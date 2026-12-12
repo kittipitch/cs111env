@@ -621,8 +621,9 @@ If a new terminal says `ghcitty: command not found`, `~/.local/bin` is not on
 your `PATH` yet: log out and back in, or run `export PATH="$HOME/.local/bin:$PATH"`.
 To remove it: `rm ~/.local/bin/ghcitty` (Method 1) or `sudo rm /usr/local/bin/ghcitty` (Method 2).
 
-**Typing an expression over several lines.** `ghcitty` does this by itself, with plain
-Enter, in any terminal:
+**Typing an expression over several lines.** `ghcitty` continues most unfinished input by
+itself with plain Enter, in any terminal. It does **not** do this for guards or for several
+equations (see the third bullet):
 
 - A line that ends with `=`, `do`, `where` or `of`, or that has an unclosed `(`, `[` or `{`,
   continues on the next line. Press Enter on an **empty line** to run it.
@@ -644,9 +645,10 @@ Enter, in any terminal:
 ```
 
 To force a new line where `ghcitty` thinks the line is already complete (for example after
-a trailing `+`), press **Alt+Enter (Option+Enter on a Mac)**.
-Shift+Enter does not work in GNOME Terminal: it sends the same key code as Enter. Terminals
-that can tell them apart (WezTerm, Ghostty, kitty) accept Shift+Enter too.
+a trailing `+`), press **Alt+Enter** (the left Alt key, at the end of the line). It keeps working
+inside byobu. **Shift+Enter does not work** in GNOME Terminal or any other terminal built on VTE
+(Ptyxis, Terminator, Tilix): they send the same key code for Enter and Shift+Enter. Ctrl+J does
+not work either.
 
 ---
 
