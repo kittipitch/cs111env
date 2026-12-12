@@ -624,9 +624,27 @@ ghcitty --continue               # restore the last session
 
 To remove it: `brew uninstall ghcitty`.
 
-**Typing an expression over several lines.** In `ghcitty`, **Option+Enter** (Alt+Enter)
-starts a new line without running what you typed; plain Enter runs it. Option must act
-as the Meta/Esc key first:
+**Typing an expression over several lines.** `ghcitty` does this by itself, with plain
+Enter, in any terminal:
+
+- A line that ends with `=`, `do`, `where` or `of`, or that has an unclosed `(`, `[` or `{`,
+  continues on the next line. Press Enter on an **empty line** to run it.
+- `:{` on a line of its own starts a block and `:}` ends it, exactly as in `ghci`.
+- **Guards and functions with several equations are NOT detected**: the first line (`f x`) has
+  no trailing `=`, so Enter runs it and the next `| x > 0 = ...` line is a parse error. Wrap them
+  in `:{` ... `:}` (or press Alt+Enter, below, at the end of each line).
+
+```text
+λ> f x =
+     x * 2
+                      <- empty line: runs it
+λ> f 21
+42  :: Num a => a
+```
+
+To force a new line where `ghcitty` thinks the line is already complete (for example after
+a trailing `+`), press **Alt+Enter (Option+Enter on a Mac)**.
+Option must act as the Meta/Esc key first:
 
 - Terminal.app: Settings > Profiles > Keyboard > tick **Use Option as Meta key**.
 - iTerm2: Settings > Profiles > Keys > General > **Left Option key** = `Esc+`.

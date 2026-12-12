@@ -763,6 +763,10 @@ This setup is **mandatory** for CS115. It gives Sublime Text Haskell formatting 
 > `ghci` that CS115 uses in class) into `~/.local/bin`. If you ran
 > `ubuntu_user_install.sh`, it is already installed: check it with
 > `~/.local/bin/ghcitty --version`.
+>
+> Multi-line input: see "Typing an expression over several lines" under
+> [UBUNTU.md Step 18.1](UBUNTU.md#181-install-ghcitty-required-for-204115); the automatic
+> part (open bracket, trailing `=`, `:{` / `:}`, empty line to run) works in any terminal.
 
 ---
 

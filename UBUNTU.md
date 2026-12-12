@@ -621,11 +621,27 @@ If a new terminal says `ghcitty: command not found`, `~/.local/bin` is not on
 your `PATH` yet: log out and back in, or run `export PATH="$HOME/.local/bin:$PATH"`.
 To remove it: `rm ~/.local/bin/ghcitty` (Method 1) or `sudo rm /usr/local/bin/ghcitty` (Method 2).
 
-**Typing an expression over several lines.** In `ghcitty`, press **Alt+Enter** to
-start a new line without running what you typed; plain Enter runs it. This works in
-GNOME Terminal, with or without byobu. **Shift+Enter does not work in GNOME Terminal**:
-the terminal sends the same key code for Enter and Shift+Enter, so `ghcitty` cannot
-tell them apart (a parse error appears because the half-typed line was run). Terminals
+**Typing an expression over several lines.** `ghcitty` does this by itself, with plain
+Enter, in any terminal:
+
+- A line that ends with `=`, `do`, `where` or `of`, or that has an unclosed `(`, `[` or `{`,
+  continues on the next line. Press Enter on an **empty line** to run it.
+- `:{` on a line of its own starts a block and `:}` ends it, exactly as in `ghci`.
+- **Guards and functions with several equations are NOT detected**: the first line (`f x`) has
+  no trailing `=`, so Enter runs it and the next `| x > 0 = ...` line is a parse error. Wrap them
+  in `:{` ... `:}` (or press Alt+Enter, below, at the end of each line).
+
+```text
+λ> f x =
+     x * 2
+                      <- empty line: runs it
+λ> f 21
+42  :: Num a => a
+```
+
+To force a new line where `ghcitty` thinks the line is already complete (for example after
+a trailing `+`), press **Alt+Enter (Option+Enter on a Mac)**.
+Shift+Enter does not work in GNOME Terminal: it sends the same key code as Enter. Terminals
 that can tell them apart (WezTerm, Ghostty, kitty) accept Shift+Enter too.
 
 ---
