@@ -629,7 +629,11 @@ Enter, in any terminal:
 - `:{` on a line of its own starts a block and `:}` ends it, exactly as in `ghci`.
 - **Guards and functions with several equations are NOT detected**: the first line (`f x`) has
   no trailing `=`, so Enter runs it and the next `| x > 0 = ...` line is a parse error. Wrap them
-  in `:{` ... `:}` (or press Alt+Enter, below, at the end of each line).
+  in `:{` ... `:}` (or press Alt+Enter, below, at the end of each line). The same goes for
+  a function written as several equations (`f 0 = 1` then `f n = ...`): typed line by line,
+  the last line replaces the first, so use `:{` ... `:}`. A guard written on one line
+  (`f x | x > 0 = 1 | otherwise = 0`) and a type signature on its own line before the
+  definition (`sq :: Int -> Int`, Enter, `sq x = x * x`) work with plain Enter.
 
 ```text
 λ> f x =
