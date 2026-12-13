@@ -658,6 +658,7 @@ trailing `+`), a special key inserts a new line without running it. Which key de
 
 Inside byobu or tmux the keys change: Shift+Enter does not get through, and in iTerm2 **Option+Enter**
 works instead, once *Left Option key* is `Esc+`. In any terminal, `:{` ... `:}` always works.
+You do **not** need to change your `~/.byobu/.tmux.conf`, even if it is from an earlier semester.
 
 To set Option as the Meta/Esc key (Terminal.app, and iTerm2 for use inside byobu/tmux):
 

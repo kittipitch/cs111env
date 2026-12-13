@@ -656,6 +656,7 @@ trailing `+`), a special key inserts a new line without running it. Which key de
 **Shift+Enter does not work** on these terminals: they send the same key code for Enter and
 Shift+Enter, so `ghcitty` cannot tell them apart and the line runs early (a parse error appears).
 Ctrl+J does not work either. If a line ran early, retype it with `:{` ... `:}` or Alt+Enter.
+You do **not** need to change your `~/.byobu/.tmux.conf`, even if it is from an earlier semester: Alt+Enter works in byobu as it is.
 
 ---
 
