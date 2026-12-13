@@ -668,21 +668,6 @@ To set Option as the Meta/Esc key (Terminal.app, and iTerm2 for use inside byobu
 
 Side effect: Option no longer types special characters (such as `π` or `∑`) in that profile.
 
-**Optional: Shift+Enter inside byobu (iTerm2).** Option+Enter above already works in byobu. If you
-want Shift+Enter there too, add these three lines at the end of `~/.byobu/.tmux.conf`. A byobu file
-you got in an earlier semester does not have them, and downloading the course files again does not
-change a `~/.byobu/.tmux.conf` you already have, so add them by hand:
-
-```text
-set -sq extended-keys always
-set -asq terminal-features 'xterm*:extkeys'
-set -sq extended-keys-format csi-u
-```
-
-Then close all byobu sessions with `byobu kill-server` and start byobu again. Check with
-`tmux show -s extended-keys`: it must print `extended-keys always`. Side effect: at a plain
-shell prompt inside byobu, Shift+Enter may print `13;2u`. To undo, delete the three lines and restart byobu.
-
 ---
 
 ## Other Languages
