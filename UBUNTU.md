@@ -657,6 +657,11 @@ trailing `+`), a special key inserts a new line without running it. Which key de
 Shift+Enter, so `ghcitty` cannot tell them apart and the line runs early (a parse error appears).
 Ctrl+J does not work either. If a line ran early, retype it with `:{` ... `:}` or Alt+Enter.
 
+**You already have a `~/.byobu/.tmux.conf` from an earlier semester?** Nothing to change: Alt+Enter and
+`:{` ... `:}` work with it. The extra three lines for Shift+Enter inside byobu (see the optional paragraph
+in [MACOS.md](MACOS.md)) only help terminals that can send Shift+Enter, such as WezTerm or Ghostty; they do
+nothing in GNOME Terminal.
+
 ---
 
 ## Java
