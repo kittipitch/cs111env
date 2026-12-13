@@ -653,12 +653,13 @@ trailing `+`), a special key inserts a new line without running it. Which key de
 
 | Terminal | New-line key |
 |---|---|
-| iTerm2 | **Shift+Enter** works with no setup. **Option+Enter** also works after you set *Left Option key* to `Esc+` (below); before that, Option+Enter just runs the line. |
+| iTerm2 | **Shift+Enter**. It works with no setup. (Option+Enter does **not** work in `ghcitty` in iTerm2, even with Option set to `Esc+`: iTerm2 sends a plain Enter.) |
 | Terminal.app | **Option+Enter**, after ticking *Use Option as Meta key* (below). Shift+Enter does not work. |
 
-Inside byobu or tmux, Shift+Enter does not get through: use Option+Enter or `:{` ... `:}`.
+Inside byobu or tmux the keys change: Shift+Enter does not get through, and in iTerm2 **Option+Enter**
+works instead, once *Left Option key* is `Esc+`. In any terminal, `:{` ... `:}` always works.
 
-Setting Option as the Meta/Esc key:
+To set Option as the Meta/Esc key (Terminal.app, and iTerm2 for use inside byobu/tmux):
 
 - iTerm2: Settings > Profiles > Keys > General > **Left Option key** = `Esc+` (set **Right Option
   key** too if you press Option with your right hand).
