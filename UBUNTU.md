@@ -621,16 +621,17 @@ If a new terminal says `ghcitty: command not found`, `~/.local/bin` is not on
 your `PATH` yet: log out and back in, or run `export PATH="$HOME/.local/bin:$PATH"`.
 To remove it: `rm ~/.local/bin/ghcitty` (Method 1) or `sudo rm /usr/local/bin/ghcitty` (Method 2).
 
-**Typing an expression over several lines.** `ghcitty` continues most unfinished input by
-itself with plain Enter, in any terminal. It does **not** do this for guards or for several
-equations (see the third bullet):
+#### Typing an expression over several lines in `ghcitty`
+
+`ghcitty` continues most unfinished input by itself with plain Enter, in any
+terminal. It does **not** do this for guards or for several equations (see the third bullet):
 
 - A line that ends with `=`, `do`, `where` or `of`, or that has an unclosed `(`, `[` or `{`,
   continues on the next line. Press Enter on an **empty line** to run it.
 - `:{` on a line of its own starts a block and `:}` ends it, exactly as in `ghci`.
 - **Guards and functions with several equations are NOT detected**: the first line (`f x`) has
   no trailing `=`, so Enter runs it and the next `| x > 0 = ...` line is a parse error. Wrap them
-  in `:{` ... `:}` (or press Alt+Enter, below, at the end of each line). The same goes for
+  in `:{` ... `:}` (or press the new-line key below at the end of each line). The same goes for
   a function written as several equations (`f 0 = 1` then `f n = ...`): typed line by line,
   the last line replaces the first, so use `:{` ... `:}`. A guard written on one line
   (`f x | x > 0 = 1 | otherwise = 0`) and a type signature on its own line before the
@@ -644,11 +645,17 @@ equations (see the third bullet):
 42  :: Num a => a
 ```
 
-To force a new line where `ghcitty` thinks the line is already complete (for example after
-a trailing `+`), press **Alt+Enter** (the left Alt key, at the end of the line). It keeps working
-inside byobu. **Shift+Enter does not work** in GNOME Terminal or any other terminal built on VTE
-(Ptyxis, Terminator, Tilix): they send the same key code for Enter and Shift+Enter. Ctrl+J does
-not work either.
+**A key for a new line.** When `ghcitty` thinks the line is already complete (for example after a
+trailing `+`), a special key inserts a new line without running it. Which key depends on your terminal:
+
+| Terminal | New-line key |
+|---|---|
+| GNOME Terminal (the default Terminal) | **Alt+Enter** (left Alt, at the end of the line). It also works inside byobu. |
+| Other VTE terminals (Ptyxis, Terminator, Tilix) | the same: **Alt+Enter** |
+
+**Shift+Enter does not work** on these terminals: they send the same key code for Enter and
+Shift+Enter, so `ghcitty` cannot tell them apart and the line runs early (a parse error appears).
+Ctrl+J does not work either. If a line ran early, retype it with `:{` ... `:}` or Alt+Enter.
 
 ---
 

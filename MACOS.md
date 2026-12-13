@@ -624,16 +624,17 @@ ghcitty --continue               # restore the last session
 
 To remove it: `brew uninstall ghcitty`.
 
-**Typing an expression over several lines.** `ghcitty` continues most unfinished input by
-itself with plain Enter, in any terminal. It does **not** do this for guards or for several
-equations (see the third bullet):
+#### Typing an expression over several lines in `ghcitty`
+
+`ghcitty` continues most unfinished input by itself with plain Enter, in any
+terminal. It does **not** do this for guards or for several equations (see the third bullet):
 
 - A line that ends with `=`, `do`, `where` or `of`, or that has an unclosed `(`, `[` or `{`,
   continues on the next line. Press Enter on an **empty line** to run it.
 - `:{` on a line of its own starts a block and `:}` ends it, exactly as in `ghci`.
 - **Guards and functions with several equations are NOT detected**: the first line (`f x`) has
   no trailing `=`, so Enter runs it and the next `| x > 0 = ...` line is a parse error. Wrap them
-  in `:{` ... `:}` (or press Alt+Enter, below, at the end of each line). The same goes for
+  in `:{` ... `:}` (or press the new-line key below at the end of each line). The same goes for
   a function written as several equations (`f 0 = 1` then `f n = ...`): typed line by line,
   the last line replaces the first, so use `:{` ... `:}`. A guard written on one line
   (`f x | x > 0 = 1 | otherwise = 0`) and a type signature on its own line before the
@@ -647,16 +648,24 @@ equations (see the third bullet):
 42  :: Num a => a
 ```
 
-To force a new line where `ghcitty` thinks the line is already complete (for example after
-a trailing `+`), press **Option+Enter**. Option must act as the Meta/Esc key first, otherwise
-Option+Enter just runs the line:
+**A key for a new line.** When `ghcitty` thinks the line is already complete (for example after a
+trailing `+`), a special key inserts a new line without running it. Which key depends on your terminal:
 
-- Terminal.app: Settings > Profiles > Keyboard > tick **Use Option as Meta key**, then open a
-  new tab. Side effect: Option no longer types special characters in that profile.
+| Terminal | New-line key |
+|---|---|
+| iTerm2 | **Shift+Enter** works with no setup. **Option+Enter** also works after you set *Left Option key* to `Esc+` (below); before that, Option+Enter just runs the line. |
+| Terminal.app | **Option+Enter**, after ticking *Use Option as Meta key* (below). Shift+Enter does not work. |
+
+Inside byobu or tmux, Shift+Enter does not get through: use Option+Enter or `:{` ... `:}`.
+
+Setting Option as the Meta/Esc key:
+
 - iTerm2: Settings > Profiles > Keys > General > **Left Option key** = `Esc+` (set **Right Option
   key** too if you press Option with your right hand).
+- Terminal.app: Settings > Profiles > Keyboard > tick **Use Option as Meta key**, then open a
+  new tab.
 
-Do not rely on Shift+Enter on a Mac: Terminal.app cannot tell it from Enter.
+Side effect: Option no longer types special characters (such as `π` or `∑`) in that profile.
 
 ---
 

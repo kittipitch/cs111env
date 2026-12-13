@@ -764,8 +764,8 @@ This setup is **mandatory** for CS115. It gives Sublime Text Haskell formatting 
 > `ubuntu_user_install.sh`, it is already installed: check it with
 > `~/.local/bin/ghcitty --version`.
 >
-> Multi-line input: see "Typing an expression over several lines" under
-> [UBUNTU.md Step 18.1](UBUNTU.md#181-install-ghcitty-required-for-204115). The automatic part
+> Multi-line input: see "Typing an expression over several lines in `ghcitty`" under
+> [UBUNTU.md Step 18.1](UBUNTU.md#typing-an-expression-over-several-lines-in-ghcitty). The automatic part
 > (a trailing `=`, `do`, `where` or `of`, an open bracket, `:{` / `:}`, empty line to run it)
 > works in Windows Terminal. **Alt+Enter does NOT work there**: Windows Terminal uses it to toggle
 > full screen, so it never reaches `ghcitty`. Shift+Enter is the same as Enter. For guards and
